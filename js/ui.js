@@ -1,3 +1,114 @@
+function drawStartScreen() {
+  const w = canvas.width;
+  const h = canvas.height;
+
+  // Fondo semitransparente
+  ctx.fillStyle = 'rgba(0, 5, 20, 0.92)';
+  ctx.fillRect(0, 0, w, h);
+
+  // Título principal
+  ctx.textAlign = 'center';
+  const time = Date.now();
+  const pulse = Math.sin(time * 0.003) * 4;
+
+  ctx.font = `bold ${52 + pulse * 0.5}px monospace`;
+  ctx.fillStyle = '#0af0ff';
+  ctx.fillText('SPACE UMNG', w / 2, 90);
+  ctx.fillStyle = '#ffffff';
+  ctx.fillText('QUIZ GAME', w / 2, 148);
+
+  // Línea decorativa
+  ctx.strokeStyle = '#4a8aff';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(100, 165);
+  ctx.lineTo(w - 100, 165);
+  ctx.stroke();
+  // Esquinas decorativas
+  ctx.fillStyle = '#4a8aff';
+  [[100,165],[w-100,165]].forEach(([cx,cy]) => {
+    ctx.fillRect(cx - 5, cy - 5, 10, 10);
+  });
+
+  // Descripción del juego
+  ctx.font = 'bold 13px monospace';
+  ctx.fillStyle = '#aaddff';
+  ctx.fillText('— JUEGO DE TRIVIA ESPACIAL —', w / 2, 195);
+
+  ctx.font = '12px monospace';
+  ctx.fillStyle = '#cccccc';
+  const desc = [
+    '20 preguntas sobre vida universitaria te esperan.',
+    'Cada pregunta tiene 4 naves acercándose a tu base.',
+    'Solo una nave lleva la respuesta correcta.',
+    'Destrúyela antes de que lleguen a tu posición.',
+  ];
+  desc.forEach((line, i) => {
+    ctx.fillText(line, w / 2, 225 + i * 22);
+  });
+
+  // Caja mecánicas
+  ctx.fillStyle = 'rgba(0, 20, 50, 0.8)';
+  ctx.fillRect(80, 315, w - 160, 145);
+  ctx.strokeStyle = '#4a8aff';
+  ctx.lineWidth = 1.5;
+  ctx.strokeRect(80, 315, w - 160, 145);
+
+  ctx.font = 'bold 13px monospace';
+  ctx.fillStyle = '#0af0ff';
+  ctx.fillText('⚙  MECÁNICAS DEL JUEGO', w / 2, 338);
+
+  ctx.font = '12px monospace';
+  const mecanicas = [
+    ['✓', '#00ff88', 'Disparar nave CORRECTA  →  avanzas a la siguiente pregunta'],
+    ['✗', '#ff4444', 'Disparar nave INCORRECTA →  pierdes una vida'],
+    ['♥', '#ff4444', 'Tienes 7 vidas — ¡úsalas bien!'],
+    ['☠', '#ffaa00', 'Las naves llegan a tu base  →  Game Over inmediato'],
+  ];
+  mecanicas.forEach(([icon, color, text], i) => {
+    const y = 362 + i * 24;
+    ctx.fillStyle = color;
+    ctx.textAlign = 'left';
+    ctx.fillText(icon, 108, y);
+    ctx.fillStyle = '#dddddd';
+    ctx.fillText(text, 128, y);
+  });
+  ctx.textAlign = 'center';
+
+  // Caja controles
+  ctx.fillStyle = 'rgba(0, 20, 50, 0.8)';
+  ctx.fillRect(80, 472, w - 160, 58);
+  ctx.strokeStyle = '#4a8aff';
+  ctx.lineWidth = 1.5;
+  ctx.strokeRect(80, 472, w - 160, 58);
+
+  ctx.font = 'bold 13px monospace';
+  ctx.fillStyle = '#0af0ff';
+  ctx.fillText('🎮  CONTROLES', w / 2, 492);
+
+  ctx.font = '12px monospace';
+  ctx.fillStyle = '#dddddd';
+  ctx.fillText('◄ ►  Mover la mira entre naves          ESPACIO  Disparar', w / 2, 516);
+
+  // Botón EMPEZAR
+  const bx = w / 2 - 130;
+  const by = 548;
+  const blink2 = Math.sin(time * 0.005) > 0;
+  ctx.fillStyle = blink2 ? '#0a2a6a' : '#0a1a4a';
+  ctx.fillRect(bx, by, 260, 48);
+  ctx.strokeStyle = blink2 ? '#0af0ff' : '#4a8aff';
+  ctx.lineWidth = 2;
+  ctx.strokeRect(bx, by, 260, 48);
+  // Esquinas pixel art botón
+  ctx.fillStyle = blink2 ? '#0af0ff' : '#4a8aff';
+  [[bx,by],[bx+260,by],[bx,by+48],[bx+260,by+48]].forEach(([cx,cy]) => {
+    ctx.fillRect(cx - 4, cy - 4, 8, 8);
+  });
+  ctx.font = 'bold 18px monospace';
+  ctx.fillStyle = blink2 ? '#0af0ff' : '#aaddff';
+  ctx.fillText('▶  EMPEZAR', w / 2, by + 30);
+}
+
 function drawQuestionBox() {
   const q = getCurrentQuestion();
   const w = canvas.width;

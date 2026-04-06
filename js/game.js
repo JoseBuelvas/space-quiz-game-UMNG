@@ -1,5 +1,5 @@
 let lives = 7;
-let gameState = 'playing'; // 'playing' | 'gameover' | 'win'
+let gameState = 'start';
 let feedbackMsg = '';
 let feedbackCorrect = true;
 let feedbackVisible = false;
@@ -327,7 +327,7 @@ function drawBullets() {
 
     // Dibujar proyectil
     ctx.beginPath();
-    ctx.arc(b.x, b.y, 8, 0, Math.PI * 2);
+    ctx.arc(b.x, b.y, 12, 0, Math.PI * 2);
     ctx.fillStyle = '#00ffff';
     ctx.fill();
 

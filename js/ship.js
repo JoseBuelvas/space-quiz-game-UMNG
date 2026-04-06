@@ -17,7 +17,7 @@ function createShip(index) {
     y: 90,
     width: 80,
     height: 60,
-    speed: 0.15,
+    speed: 0.05,
     color: SHIP_COLORS[index],
     label: 'NAVE ' + (index + 1),
   };
